@@ -1,0 +1,41 @@
+name: APK derle
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: APK derle
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: APK'yı adlandır
+        run: cp app/build/outputs/apk/debug/app-debug.apk AdaParkuru.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AdaParkuru-apk
+          path: AdaParkuru.apk
+
+      - name: Releases sayfasına koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete son-surum --yes --cleanup-tag || true
+          sleep 3
+          gh release create son-surum AdaParkuru.apk --target "$GITHUB_SHA" --title "Ada Parkuru (son sürüm)" --notes "Otomatik derlenen deneme APK'sı. Telefonda indirip kur; bilinmeyen kaynaktan yükleme izni ister."
