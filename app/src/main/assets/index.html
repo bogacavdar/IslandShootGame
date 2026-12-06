@@ -114,7 +114,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 /* ================= Bölümler ================= */
 const BALLS={top:{r:0.13,m:0.6,eG:0.3,roll:2.5,pitch:54,v0:4,v1:13},ates:{r:0.13,m:0.6,eG:0.22,roll:3,pitch:54,v0:4,v1:13},torba:{r:0.14,m:0.9,eG:0.08,roll:6,pitch:20,v0:5,v1:15},
  torbaY:{r:0.14,m:0.9,eG:0.05,roll:8,pitch:48,v0:3.5,v1:11},halka:{r:0.06,m:0.3,eG:0.12,roll:8,pitch:45,v0:3.5,v1:11},mizrak:{r:0.04,m:0.5,eG:0,roll:60,pitch:12,v0:8,v1:20},
- tas:{r:0.05,m:0.2,eG:0.1,roll:8,pitch:12,v0:10,v1:28,sling:true},gulle:{r:0.16,m:2,eG:0,roll:0.45,pitch:0,v0:3,v1:12,ground:true}};
+ tas:{r:0.05,m:0.2,eG:0.1,roll:8,pitch:12,v0:10,v1:28,sling:true},gulle:{r:0.13,m:2,eG:0,roll:0.45,pitch:0,v0:3,v1:12,ground:true}};
 const hoop=(z,y,a,need,o)=>Object.assign({type:'hoop',ball:'top',z,y,a,need,board:true,style:'pota'},o);
 const fici=(z,a,need,o)=>hoop(z,0.8,a,need,Object.assign({board:false,style:'fici'},o));
 const canak=(z,y,a,need,o)=>hoop(z,y,a,need,Object.assign({board:false,style:'canak',ball:'ates'},o));
@@ -136,8 +136,8 @@ function mk(type,t,tw){const w=tw.wind?tw.wind*(0.5+0.5*t):0,mv=tw.move;let s,th
     case 'duvar':{const n=t<0.7?3:4;s=crates('wall',n,lerp(5.2,6.2,t),0.36);thr=n*2+1;}break;
     case 'ikiz':s=crates('twin',t<0.6?3:4,lerp(5.4,6.4,t),0.36);thr=6;break;
     case 'sira':{const n=t<0.6?5:7;s=crates('row',n,lerp(5,6.2,t),0.34,{redOnly:true});thr=Math.ceil(n/2)*2+3;}break;
-    case 'tahta':s=board(lerp(5.2,6.2,t),lerp(0.34,0.27,t),2);if(mv){s.mx=lerp(0.45,0.75,t);s.ms=lerp(1,1.8,t);}thr=5;break;
-    case 'cember':s=board(lerp(5.4,6.6,t),lerp(0.38,0.3,t),2,{ringOnly:true});if(mv){s.my=lerp(0.25,0.4,t);s.ms=lerp(1.1,1.7,t);}thr=5;break;
+    case 'tahta':s=board(lerp(5.4,6.6,t),lerp(0.27,0.22,t),2);if(mv){s.mx=lerp(0.45,0.75,t);s.ms=lerp(1,1.8,t);}thr=5;break;
+    case 'cember':s=board(lerp(5.4,6.6,t),lerp(0.32,0.26,t),2,{ringOnly:true});if(mv){s.my=lerp(0.25,0.4,t);s.ms=lerp(1.1,1.7,t);}thr=5;break;
     case 'comlek':{const n=t<0.3?3:t<0.7?4:5,L=[];for(let k=0;k<n;k++)L.push([(k-(n-1)/2)*(1.9/(n-1)),1.2+0.25*(k%2)+0.15*t,lerp(5,6.2,t)+(mv?0:(k%2)*1.4*t),mv?lerp(0.4,0.6,t):0,mv?lerp(1.3,2.4,t)+0.3*k:0,lerp(0.24,0.19,t)]);
       s=pots(L);if(tw.order)s.order=true;thr=n+2+(tw.order?1:0);}break;
     case 'kiremit':{const c=t<0.5?3:4,L=[];for(let r=0;r<2;r++)for(let k=0;k<c;k++)L.push([(k-(c-1)/2)*0.55,1.0+0.5*r,lerp(5.4,7,t),0,0,0.2]);
@@ -145,7 +145,7 @@ function mk(type,t,tw){const w=tw.wind?tw.wind*(0.5+0.5*t):0,mv=tw.move;let s,th
     case 'halka':if(t<0.3){s=halka(lerp(4.2,4.8,t/0.3),[[0,0.9]],2);thr=5;}else if(t<0.7){s=halka(5,[[-0.7,0.8],[0,1.1],[0.7,0.8]],3);thr=9;}else{s=halka(lerp(5.4,6,t),[[-0.5,1],[0.5,1]],2);thr=6;}break;
     case 'platform':s=plat(lerp(4.6,6.6,t),lerp(0.5,0.36,t),lerp(0.9,1.2,t),2);thr=5;break;
     case 'masa':s=plat(lerp(4.4,6,t),lerp(0.62,0.52,t),0.7,2,{hole:lerp(0.24,0.22,t)});thr=6;break;
-    case 'mizrak':s=mizrak(lerp(6.2,9,t),1.45,lerp(0.34,0.27,t),2);if(mv){s.mx=lerp(0.6,0.9,t);s.ms=lerp(1,1.5,t);}thr=5;break;
+    case 'mizrak':s=mizrak(lerp(7,10,t),1.45,lerp(0.25,0.19,t),2);if(mv){s.mx=lerp(0.6,0.9,t);s.ms=lerp(1,1.5,t);}thr=5;break;
     case 'kuka':s={type:'pins',ball:'gulle',z:lerp(7,10,t),n:t<0.45?6:10,split:t>0.8};thr=t>0.8?7:t<0.45?3:4;break;}
   if(s.need&&s.type!=='pots')thr+=Math.round(2*t);if(w)s.wind=w;if(mv||w)thr++;if(tw.ob){s.ob=true;thr++;}
   if(tw.streak){s.streak=true;s.need=t<0.6?2:3;thr+=s.need+1;}
@@ -153,7 +153,7 @@ function mk(type,t,tw){const w=tw.wind?tw.wind*(0.5+0.5*t):0,mv=tw.move;let s,th
   return {s,thr};}
 const PLAN=('sepet,piramit,halka,comlek,fici,platform,tahta,mizrak,kule,BOSS,'+
  'kuka,kiremit,masa,sepet+wind,comlek+move,cember,duvar,halka,fici+time,BOSS,'+
- 'tahta+move,mizrak+streak,sira,platform+windl,kuka,comlek+order,sepet+move,kiremit+time,kule+one,BOSS,'+
+ 'tahta+move,mizrak+streak,sira,platform+windl,kuka,comlek+order,sepet+move,kiremit+time,tahta+one,BOSS,'+
  'cember+move,fici+ob,halka+wind,masa,mizrak+move,ikiz,comlek+time,sepet+streak,kuka+ob,BOSS,'+
  'platform+streak,kiremit+order,tahta+ob,piramit,halka+time,fici+move,comlek+move+order,mizrak+one,masa+windl,BOSS,'+
  'sepet+ob,kuka,cember+streak,duvar+wind,platform+time,comlek,tahta+time,halka+ob,sira+windl,BOSS,'+
@@ -217,7 +217,7 @@ function setupStage(k){si=k;S=LV.stages[k];hits=0;down=0;cubes=[];table=null;pot
     P.forEach((q,i)=>{const p=[q[0],ty+s/2+q[1]*s,S.z];cubes.push({p:p.slice(),home:p.slice(),v:[0,0,0],w:[0,0,0],q:[1,0,0,0],awake:false,settled:false,down:false,sup:q[2],red:!((i+q[1])%2),
       col:((i+q[1])%2)?[52,104,176]:[196,70,52]});});}
   if(S.type==='pots')potArr=S.list.map((q,i)=>({x:q[0],y:q[1],z:q[2],amp:q[3]||0,spd:q[4]||0,r:q[5]||0.24,ph:i*1.7,broken:false,n:i}));
-  if(S.type==='pins'){const d=0.3,add=(cx,rows)=>{for(let r=0;r<rows;r++)for(let k=0;k<=r;k++)pins.push({x:cx+(k-r/2)*d,z:S.z+r*d*0.87,down:false,fallAt:-1,t0:0,dir:[0,1],pdir:[0,1]});};
+  if(S.type==='pins'){const d=0.36,add=(cx,rows)=>{for(let r=0;r<rows;r++)for(let k=0;k<=r;k++)pins.push({x:cx+(k-r/2)*d,z:S.z+r*d*0.87,down:false,fallAt:-1,t0:0,dir:[0,1],pdir:[0,1]});};
     if(S.split){add(-0.6,2);add(0.6,2);}else add(0,S.n===10?4:3);}
   if(S.ob&&S.type!=='pins'){const th=BALLS[S.ball].pitch*Math.PI/180,d=(S.type==='pots'?S.list.reduce((m,q)=>m+q[2],0)/S.list.length:S.z)-START[2],ty=S.type==='hoop'||S.type==='plat'||S.type==='spear'?S.y:S.type==='ring'?S.pegs[0][1]:S.type==='board'?S.hy:S.type==='pots'?1.4:1.2;
     const ym=START[1]+d/2*Math.tan(th)-(d*Math.tan(th)-(ty-START[1]))/4;S._ob={z:START[2]+d*0.5,L:1.8,top:ym+1.8};}
@@ -230,7 +230,13 @@ const platBox=()=>({x0:-S.w,x1:S.w,y0:S.y-0.12,y1:S.y,z0:S.z-S.w,z1:S.z+S.w});
 const goalN=()=>S.redOnly?cubes.filter(c=>c.red).length:cubes.length;
 const obPos=()=>{const o=S._ob,a=0.5*Math.sin(1.4*time);return [o.L*Math.sin(a),o.top-o.L*Math.cos(a),o.z];};
 function knock(q,dir){const l=Math.hypot(dir[0],dir[1])||1;q.down=true;q.t0=time;q.dir=[dir[0]/l,dir[1]/l];down++;hud();
-  for(const o of pins){if(o.down||o.fallAt>0)continue;const dx=o.x-q.x,dz=o.z-q.z,d=Math.hypot(dx,dz);if(d<0.42&&d>1e-6&&(dx*q.dir[0]+dz*q.dir[1])/d>0.5){o.fallAt=time+0.1*d/0.3;const ex=dx/d*0.5+q.dir[0]*0.5,ez=dz/d*0.5+q.dir[1]*0.5;o.pdir=[ex,ez];}}}
+  for(const o of pins){if(o.down||o.fallAt>0)continue;const dx=o.x-q.x,dz=o.z-q.z,d=Math.hypot(dx,dz);if(d<0.47&&d>1e-6&&(dx*q.dir[0]+dz*q.dir[1])/d>0.86){o.fallAt=time+0.1*d/0.3;const ex=dx/d*0.5+q.dir[0]*0.5,ez=dz/d*0.5+q.dir[1]*0.5;o.pdir=[ex,ez];}}}
+function stepLanded(){const bx=platBox();for(const l of landed){if(!l.awake||l.gone)continue;if(!l.v)l.v=[0,0,0];const p=l.p,v=l.v;v[1]-=G*DT;p[0]+=v[0]*DT;p[1]+=v[1]*DT;p[2]+=v[2]*DT;
+    const n=sphereBox(l,0.14,bx,0.05,S.hole?5:7),top=n&&n[1]>0.7;
+    for(const o of landed){if(o===l||o.gone)continue;if(!o.v)o.v=[0,0,0];const h=pairHit(l,0.14,0.9,o,0.14,0.9,0.15);if(h&&h.j>0.05)o.awake=true;}
+    if(S.hole&&top&&Math.hypot(p[0],p[2]-S.z)<S.hole-0.02){l.gone=true;l.awake=false;if(!l.scored)score('DELİĞE DÜŞTÜ!');continue;}
+    if(p[1]<0.14){p[1]=0.14;v[0]=v[1]=v[2]=0;l.awake=false;if(l.scored){l.scored=false;hits--;say('Torba düştü: -1','#ff9a8a');hud();}continue;}
+    if(top&&Math.hypot(v[0],v[1],v[2])<0.08){v[0]=v[1]=v[2]=0;l.awake=false;}}}
 const pinsCalm=()=>!pins.some(q=>(!q.down&&q.fallAt>0)||(q.down&&time-q.t0<0.4));
 const rimX=()=>(S.mx||0)*Math.sin((S.ms||1)*time);
 const boardPos=()=>[(S.mx||0)*Math.sin((S.ms||1)*time),S.hy+(S.my||0)*Math.sin((S.ms||1)*time)];
@@ -319,13 +325,13 @@ function stepBall(){const b=ball,p=b.p,v=b.v,pz=p[2],py=p[1];b.t+=DT;
     if(b.peg){const dx=p[0]-b.peg[0],dz=p[2]-S.z,d=Math.hypot(dx,dz),m=S.R-t;if(d>m){p[0]=b.peg[0]+dx/d*m;p[2]=S.z+dz/d*m;}v[0]*=0.85;v[2]*=0.85;
       const base=0.07+0.06*landed.filter(l=>l.peg===b.peg).length;if(p[1]<base){p[1]=base;v[1]=0;}}}
   else if(S.type==='plat'){cyl(b,0,S.z,0.09,S.y-0.14,0.3,b.r);
-    for(const l of landed){const dx=p[0]-l.p[0],dy=p[1]-l.p[1],dz=p[2]-l.p[2],d=Math.hypot(dx,dy,dz),m=b.r+0.14;if(d<m&&d>1e-6){const nn=[dx/d,dy/d,dz/d];p[0]=l.p[0]+nn[0]*m;p[1]=l.p[1]+nn[1]*m;p[2]=l.p[2]+nn[2]*m;const vn=v[0]*nn[0]+v[1]*nn[1]+v[2]*nn[2];if(vn<0){v[0]-=1.1*vn*nn[0];v[1]-=1.1*vn*nn[1];v[2]-=1.1*vn*nn[2];}}}
+    for(const l of landed){if(l.gone)continue;if(!l.v)l.v=[0,0,0];const h=pairHit(b,b.r,b.m,l,0.14,0.9,0.15);if(h&&h.j>0.05)l.awake=true;}
     const n=sphereBox(b,b.r,platBox(),0.05,S.hole?7:14);if(n)b.boardHit=true;const inside=Math.abs(p[0])<S.w-0.03&&Math.abs(p[2]-S.z)<S.w-0.03,top=n&&n[1]>0.7;
     if(b.scoredAt>=0){v[0]=v[1]=v[2]=0;}
     else if(S.hole){if(top&&Math.hypot(p[0],p[2]-S.z)<S.hole-0.02){b.scoredAt=b.t;b.hidden=true;score('DELİKTE!');}else if(top&&Math.hypot(v[0],v[1],v[2])<0.25){b.rest=(b.rest||0)+DT;if(b.rest>0.3){b.onTop=true;b.fly=false;b.done=true;}}else b.rest=0;}
     else if(top&&inside&&Math.hypot(v[0],v[1],v[2])<0.25){b.rest=(b.rest||0)+DT;if(b.rest>0.25){b.scoredAt=b.t;score('KONDU!');}}else b.rest=0;}
   else if(S.type==='pins'){for(const q of pins){if(q.down)continue;const dx=q.x-p[0],dz=q.z-p[2],d=Math.hypot(dx,dz)||1e-6;if(d<b.r+0.075){const sp=Math.hypot(v[0],v[2])||1,nx=dx/d,nz=dz/d;knock(q,[v[0]/sp*0.6+nx*0.4,v[2]/sp*0.6+nz*0.4]);
-      const vn=v[0]*nx+v[2]*nz;if(vn>0){v[0]-=0.35*vn*nx;v[2]-=0.35*vn*nz;}v[0]*=0.93;v[2]*=0.93;snd(240,0.05,'square',0.05);}}
+      const vn=v[0]*nx+v[2]*nz;if(vn>0){v[0]-=0.9*vn*nx;v[2]-=0.9*vn*nz;}v[0]*=0.86;v[2]*=0.86;snd(240,0.05,'square',0.05);}}
     if(S.ob)cyl(b,S.split?0:0.24,(S.z+2.8)/2,0.1,0.5,0.5,b.r);}
   else{sphereBox(b,b.r,table,0.1,4);cyl(b,table.x0+0.08,S.z,0.045,table.y0,0.3,b.r);cyl(b,table.x1-0.08,S.z,0.045,table.y0,0.3,b.r);
     for(const c of cubes){const h=c.awake?pairHit(b,b.r,b.m,c,S.size*0.5,0.28,0.25):boxHit(b,c,S.size*0.5);if(h){c.awake=true;c.settled=false;c.still=0;
@@ -338,7 +344,7 @@ function stepBall(){const b=ball,p=b.p,v=b.v,pz=p[2],py=p[1];b.t+=DT;
   if(on&&v[1]===0){const f=Math.max(0,1-b.roll*DT);v[0]*=f;v[2]*=f;}
   if(trail.length<1000&&Math.round(b.t/DT)%3===0)trail.push([p[0],p[1],p[2]]);
   const sp=Math.hypot(v[0],v[1],v[2]),lim=S.type==='cubes'?1.5:0.9,sc=S.type==='ring'||S.type==='plat'?0.5:S.type==='hoop'?0.6:1;
-  if(b.t>6||p[2]>26||Math.abs(p[0])>10||(b.bounced>=0&&b.t-b.bounced>lim)||(b.scoredAt>=0&&b.t-b.scoredAt>sc)||(on&&sp<0.2)||(GR&&(p[2]>S.z+2.4||Math.abs(p[0])>2.6))){b.fly=false;b.done=true;}}
+  if(b.t>6||p[2]>26||Math.abs(p[0])>10||(b.bounced>=0&&b.t-b.bounced>lim)||(b.scoredAt>=0&&b.t-b.scoredAt>sc)||(on&&sp<0.2)||(GR&&(p[2]>S.z+2.4||Math.abs(p[0])>1.0))){b.fly=false;b.done=true;}}
 
 function stepCubes(){const s=S.size,rad=s*0.5;
   for(const c of cubes){
@@ -369,12 +375,13 @@ const stageDone=()=>S.type==='cubes'?down>=goalN():S.type==='pins'?pins.every(q=
 const tileFrame=()=>{const xs=potArr.map(q=>q.x),ys=potArr.map(q=>q.y);return {z:potArr[0].z,x0:Math.min(...xs)-0.42,x1:Math.max(...xs)+0.42,yt:Math.max(...ys)+0.34,ys:[...new Set(ys)]};};
 
 function stepWorld(){time+=DT;if(ball.fly)stepBall();if(S.type==='cubes')stepCubes();
+  if(S.type==='plat')stepLanded();
   if(S.type==='pins')for(const q of pins)if(!q.down&&q.fallAt>0&&time>=q.fallAt)knock(q,q.pdir);
   if(LV.time&&!testMode){const b4=Math.ceil(tleft);tleft-=DT;if(Math.ceil(tleft)!==b4)hud();if(tleft<=0){tleft=0;return finish(false);}}
   for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.life-=DT;q.v[1]-=G*DT;q.p[0]+=q.v[0]*DT;q.p[1]+=q.v[1]*DT;q.p[2]+=q.v[2]*DT;if(q.p[1]<0.02){q.p[1]=0.02;q.v=[0,0,0];}if(q.life<=0)parts.splice(i,1);}
-  if(state==='fly'){throwT+=DT;if((ball.done&&(S.type!=='cubes'||cubesCalm())&&(S.type!=='pins'||pinsCalm()))||throwT>6.5)endThrow();}}
-function endThrow(){ghost=trail;if(ball.scoredAt>=0&&(S.type==='ring'||S.type==='plat'||S.type==='spear'))landed.push({p:ball.p.slice(),peg:ball.peg,dir:ball.dir.slice(),off:ball.p[0]-rimX()});
-  if(S.hole&&ball.onTop){landed.push({p:ball.p.slice()});if(landed.length>3)landed.shift();}
+  if(state==='fly'){throwT+=DT;if((ball.done&&(S.type!=='cubes'||cubesCalm())&&(S.type!=='pins'||pinsCalm())&&(S.type!=='plat'||!landed.some(l=>l.awake)))||throwT>6.5)endThrow();}}
+function endThrow(){ghost=trail;if(ball.scoredAt>=0&&(S.type==='ring'||S.type==='plat'||S.type==='spear'))landed.push({p:ball.p.slice(),v:[0,0,0],scored:true,peg:ball.peg,dir:ball.dir.slice(),off:ball.p[0]-rimX()});
+  if(S.hole&&ball.onTop){landed.push({p:ball.p.slice(),v:[0,0,0],scored:false});if(landed.length>4)landed.shift();}
   if(S.streak&&ball.scoredAt<0&&hits>0){hits=0;hud();}
   if(S.type==='cubes'){const n=down-downAtLaunch;if(down<goalN())say(n?n+' sandık düştü':'Iska',n?'#ffe14d':'#fff');}
   else if(S.type==='pins'){const n=down-downAtLaunch;if(down<pins.length)say(n?n+' kuka devrildi':'Iska',n?'#ffe14d':'#fff');}
@@ -447,11 +454,11 @@ function targetZ(yaw){if(S.type==='pins')return S.z+1;if(S.type!=='pots')return 
 function tgtY(yaw){if(S.type==='hoop')return S.y;if(S.type==='plat')return S.y+ball.r;let b=S.pegs[0],bd=9;for(const g of S.pegs){const d=Math.abs(g[0]/(S.z-START[2])-yaw);if(d<bd){bd=d;b=g;}}return b[1];}
 function yRing(b,r){ctx.beginPath();ctx.arc(b[0],b[1],r,0,TAU);ctx.fillStyle='rgba(255,225,77,.3)';ctx.fill();ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='#ffe14d';ctx.lineWidth=3;ctx.stroke();}
 function preview(){const V=velocity(aim.power,aim.yaw),vx=V[0],vy0=V[1],vz=V[2],B=BALLS[S.ball],flat=B.pitch<30,gr=!!B.ground,P0=ball.p,tz=targetZ(aim.yaw)-P0[2];
-  const aid=S.aid!=null?S.aid:[0,1,2,2,3][LV.zone],marker=aid===0,lim=tz*[flat?1:0.55,0.5,0.3,0.2][aid];
+  const aid=S.aid!=null?S.aid:[0,1,2,2,3][LV.zone],hardAim=S.type==='spear'||S.type==='board',marker=aid===0,lim=tz*[flat?(hardAim?0.6:1):0.55,0.5,0.3,0.2][aid];
   if(marker&&!flat){const ty=tgtY(aim.yaw),disc=vy0*vy0-2*G*(ty-P0[1]),t=disc<0?vy0/G:(vy0+Math.sqrt(disc))/G,yy=disc<0?P0[1]+vy0*vy0/(2*G):ty,X=P0[0]+vx*t,Z=P0[2]+vz*t,r=S.ball==='halka'?S.R:ball.r;
     ctx.beginPath();for(let i=0;i<=20;i++){const f=i/20*TAU,q=proj(X+r*1.2*Math.cos(f),0,Z+r*1.2*Math.sin(f));i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}ctx.fillStyle='rgba(0,0,0,.4)';ctx.fill();ctx.strokeStyle='#ffe14d';ctx.lineWidth=2.5;ctx.stroke();
     const a=proj(X,0,Z),b=proj(X,yy,Z);ctx.setLineDash([5,5]);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);yRing(b,r*b[2]);}
-  if(marker&&flat&&!gr){const t=(tz-0.2)/vz,y=P0[1]+vy0*t-0.5*G*t*t;if(y>0){const b=proj(P0[0]+vx*t,y,P0[2]+vz*t);yRing(b,Math.max(ball.r,0.07)*b[2]);}}
+  if(marker&&flat&&!gr&&!hardAim){const t=(tz-0.2)/vz,y=P0[1]+vy0*t-0.5*G*t*t;if(y>0){const b=proj(P0[0]+vx*t,y,P0[2]+vz*t);yRing(b,Math.max(ball.r,0.07)*b[2]);}}
   for(let t=0.05;t<3;t+=gr?0.03:0.05){const z=vz*t,y=gr?P0[1]:P0[1]+vy0*t-0.5*G*t*t;if(z>lim||y<0)break;const s=proj(P0[0]+vx*t,y,P0[2]+z),r=Math.max(2.5,0.035*s[2]);
     ctx.beginPath();ctx.arc(s[0],s[1],r,0,TAU);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='rgba(0,0,0,.45)';ctx.stroke();}}
 
@@ -537,7 +544,7 @@ function platDraw(D){const w=S.w,y=S.y,z=S.z;
     ctx.lineWidth=1;quad(proj(-w,y,z-w),proj(w,y,z-w),proj(w,y,z+w),proj(-w,y,z+w),'#d2a563','#6b4a22');
     ctx.beginPath();ring(0,y,z,S.hole||w*0.62,0,TAU,true);ctx.closePath();if(S.hole){ctx.fillStyle='#1d130a';ctx.fill();}ctx.strokeStyle='#c4463a';ctx.lineWidth=Math.max(2,0.03*F/z);ctx.stroke();
     quad(proj(-w,y-0.12,z-w),proj(w,y-0.12,z-w),proj(w,y,z-w),proj(-w,y,z-w),'#8f6633','#6b4a22');}]);
-  for(const l of landed)D.push([l.p[2],()=>drawProj(l.p,0,'torba',0.14)]);}
+  for(const l of landed)if(!l.gone)D.push([l.p[2],()=>drawProj(l.p,0,'torba',0.14)]);}
 const LIGHT=[-0.42,0.78,-0.46];
 function drawCube(c){const h=S.size/2,A=[rot(c.q,[1,0,0]),rot(c.q,[0,1,0]),rot(c.q,[0,0,1])],p=c.p;
   for(let ai=0;ai<3;ai++)for(const sg of [1,-1]){const n=A[ai],U=A[(ai+1)%3],V=A[(ai+2)%3];
@@ -599,7 +606,7 @@ function cemberDraw(D){const bp=boardPos(),bx=bp[0],by=bp[1],z=S.z;
     for(let i=0;i<10;i++){const f=i/10*TAU+0.3;flame(c[0]+Math.cos(f)*R*1.06,c[1]-Math.sin(f)*R*1.06+0.03*k,Math.max(3,0.085*k),i*1.9);}
     ctx.strokeStyle=hit?'#ffe08a':'#2e241c';ctx.lineWidth=Math.max(4,0.075*k);ctx.beginPath();ctx.arc(c[0],c[1],R+ctx.lineWidth*0.5,0,TAU);ctx.stroke();
     ctx.strokeStyle='#6a5a4c';ctx.lineWidth=Math.max(1.5,0.02*k);ctx.beginPath();ctx.arc(c[0],c[1],R+Math.max(4,0.075*k)*0.5,0,TAU);ctx.stroke();}]);}
-function pinsDraw(D){D.push([97,()=>{ctx.lineWidth=1.5;quad(proj(-0.8,0,2.45),proj(0.8,0,2.45),proj(0.8,0,S.z+1.7),proj(-0.8,0,S.z+1.7),'rgba(150,105,55,.5)','rgba(80,50,20,.6)');}]);
+function pinsDraw(D){D.push([97,()=>{ctx.lineWidth=1.5;for(const g of [-1,1])quad(proj(g*0.95,0,2.45),proj(g*1.12,0,2.45),proj(g*1.12,0,S.z+1.7),proj(g*0.95,0,S.z+1.7),'rgba(60,38,14,.6)',null);quad(proj(-0.95,0,2.45),proj(0.95,0,2.45),proj(0.95,0,S.z+1.7),proj(-0.95,0,S.z+1.7),'rgba(150,105,55,.5)','rgba(80,50,20,.6)');}]);
   if(S.ob){const z=(S.z+2.8)/2;D.push([z,()=>{const sx=S.split?0:0.24,a=proj(sx,0,z),b=proj(sx,0.5,z);bamboo(a,b,Math.max(6,0.2*a[2]));}]);}
   for(const q of pins)D.push([q.z+(q.down?0.25:0),()=>{const h=0.45,an=q.down?Math.min(1,(time-q.t0)/0.3)*1.5:0,sx=q.dir[0]*Math.sin(an)*h,sz=q.dir[1]*Math.sin(an)*h,sy=Math.cos(an)*h+(q.down?0.05:0);
     const pt=u=>proj(q.x+sx*u,0.03+sy*u,Math.max(0.5,q.z+sz*u)),a=pt(0),t=pt(1),m1=pt(0.6),m2=pt(0.74),w=Math.max(4,0.13*a[2]);ctx.lineCap='round';
