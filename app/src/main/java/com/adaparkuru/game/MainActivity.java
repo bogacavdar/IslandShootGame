@@ -1,6 +1,7 @@
 package com.adaparkuru.game;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -8,6 +9,7 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -36,6 +38,18 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);                        // sistem yazı boyutu düzeni bozmasın
         s.setSupportZoom(false);
         s.setBuiltInZoomControls(false);
+
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void share(final String text) {
+                runOnUiThread(() -> {
+                    Intent i = new Intent(Intent.ACTION_SEND);
+                    i.setType("text/plain");
+                    i.putExtra(Intent.EXTRA_TEXT, text);
+                    startActivity(Intent.createChooser(i, "Sonuçları gönder"));
+                });
+            }
+        }, "AdaShare");                            // 100 Atış: oyları WhatsApp vb. ile gönder
 
         setContentView(web);
         if (savedInstanceState == null) {
